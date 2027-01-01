@@ -62,6 +62,21 @@ fierce --domain $DOMAIN --dns-servers $IP
 | `host -l` | *list* | intenta transferencia de zona |
 Si funciona, obtendrás subdominios, hosts internos, servidores de correo, etc. → añade a `/etc/hosts` y enumera cada uno.
 
+### Receta: AXFR recursivo (re-enumera lo que encuentres)
+
+Idea de fondo: **cada cosa nueva que aparece se vuelve a enumerar**. Un subdominio puede ser a su vez una zona con su propia transferencia.
+
+```bash
+# 1) Zona principal — lee la salida ENTERA (no filtres con grep: perderías registros)
+dig axfr $DOMAIN @$IP
+# 2) Por CADA subdominio que salga, intenta su transferencia
+dig axfr sub.$DOMAIN @$IP
+dig axfr otra.$DOMAIN @$IP
+```
+
+- **No uses `grep` sobre el AXFR:** léelo entero. El volcado trae muchos tipos de registro y filtrando es fácil dejarte hosts.
+- Si una zona responde **«Transfer failed»**, no la permite: pasa a diccionario **contra esa zona concreta**, no contra el dominio principal (sección 4).
+
 ## 4. Brute de subdominios / hosts
 
 ```bash
@@ -69,6 +84,23 @@ dnsrecon -d $DOMAIN -n $IP -D /usr/share/seclists/Discovery/DNS/subdomains-top1m
 gobuster dns -d $DOMAIN -r $IP -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
 ffuf -u http://$IP -H "Host: FUZZ.$DOMAIN" -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -fs <baseline>
 ```
+
+Si una **zona concreta** no deja AXFR, lánzale el diccionario **a esa zona**, no al dominio raíz:
+
+```bash
+dnsenum --dnsserver $IP --enum -p 0 -s 0 -f /usr/share/seclists/Discovery/DNS/fierce-hostlist.txt sub.$DOMAIN
+```
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `--dnsserver` | — | usa ese servidor DNS |
+| `-f` | *file* | diccionario de nombres a probar |
+| `-p 0` / `-s 0` | *pages / scrape* | 0 páginas de buscador / 0 resultados scrapeados (solo brute DNS) |
+| `--enum` | — | atajo de las opciones de enumeración habituales |
+
+Si no sale nada, **cambia de diccionario**, de menor a mayor: `subdomains-top1million-5000.txt` → `subdomains-top1million-110000.txt`.
+
+> ⚠️ **Lección:** el bucle de `dig` con el diccionario de 5000 contra el dominio principal tardó ~10 min y **no** sacó dos subdominios que el `axfr` sí dio al instante. Prueba siempre AXFR primero, y el diccionario contra la **zona correcta**.
 
 ## 5. Registros SRV (muy útil en Active Directory)
 
@@ -87,7 +119,13 @@ nmap -p53 --script dns-srv-enum --script-args "dns-srv-enum.domain=$DOMAIN" $IP
 dnsrecon -r 10.10.10.0/24 -n $IP     # PTR de todo el rango
 ```
 
-## 7. Qué llevarte
+## 7. Trampas y notas de entorno
+
+- **SecLists en Kali:** `sudo apt install seclists` → quedan en `/usr/share/seclists`. (La ruta `/opt/useful/seclists` es la de las máquinas de HTB, no la de tu Kali.)
+- **Enlaces de GitHub:** un enlace con `/blob/` descarga la **página web**, no el fichero. Para el contenido crudo usa el enlace **raw** (`raw.githubusercontent.com`) o el botón *Raw*.
+- **`locate` no encuentra algo recién creado:** actualiza su índice antes con `sudo updatedb`.
+
+## 8. Qué llevarte
 
 - [ ] ¿AXFR permitido? → volcado de zona completo.
 - [ ] Subdominios/hosts → `/etc/hosts` y enumerados uno a uno.
