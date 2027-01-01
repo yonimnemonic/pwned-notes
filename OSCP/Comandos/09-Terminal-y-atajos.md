@@ -68,8 +68,11 @@ sudo nmap -sV -sC -p <PUERTOS> -oN targeted $IP
 | Seleccionar con el ratón | — | en kitty, seleccionar ya copia |
 | **Ctrl+Shift+C** / **Ctrl+Shift+V** | *copy* / *paste* | copiar / pegar en la terminal |
 | `comando \| xclip -sel clip` | — | copia la **salida** de un comando al portapapeles |
+| **F1** / **F2** | *buffer* A | copiar / pegar en un portapapeles aparte, el A |
+| **F3** / **F4** | *buffer* B | copiar / pegar en otro más, el B |
 
 > En la terminal, copiar/pegar lleva **Shift** (Ctrl+Shift+C/V). El `Ctrl+C` a secas **corta el proceso en marcha**, no copia.
+> F1 a F4 sirven para llevar varias cosas a la vez, por ejemplo la IP en A y un usuario en B. Si tu teclado sube el brillo o el volumen del Mac al pulsarlas, añade la tecla **Fn**.
 
 ## Moverte y borrar en la línea (zsh)
 
@@ -107,42 +110,135 @@ Escribe `cat /etc/hosts` sin pulsar Enter → **Ctrl+A** (vas al inicio) → añ
 
 ## Atajos del entorno (bspwm + kitty)
 
-En bspwm el modificador es **Ctrl + win** (la `win`/⌥ de tu teclado). Una ventana se selecciona cuando tiene el **borde morado**.
+El escritorio tiene **tres niveles**, y cada uno lleva sus teclas:
+
+| Nivel | Qué es | Teclas |
+|-------|--------|--------|
+| **Escritorio** | cada número de la barra de arriba | **Ctrl + win** |
+| **Ventana** (bspwm) | un programa: una terminal, Firefox… | **Ctrl + win** |
+| **División** o **pestaña** (kitty) | un trozo dentro de la misma terminal | **Ctrl + Shift** |
+
+La ventana activa es la que tiene el **borde de color** (morado en el tema original).
+
+> En otras guías de AutoBSPWM el modificador es `Windows` a secas. Aquí es **Ctrl + win**, porque VMware y el Mac se quedan con muchas combinaciones de la tecla Cmd.
+> **Ctrl+win+H** (*help*) enseña la lista de atajos en pantalla, leída de la configuración real.
+
+### Abrir y cerrar
 
 | Atajo | Origen | Qué hace |
 |-------|--------|----------|
-| **Ctrl+win+F** | *fullscreen* | pantalla completa (con lo mismo vuelve) |
-| **Ctrl+win+M** | *monocle* | ver solo esa ventana, con la barra a la vista |
-| **Ctrl+win+Shift+flechas** | — | mover la ventana de sitio |
+| **Ctrl+win+Enter** | — | terminal nueva (kitty) |
+| **Ctrl+win+Shift+Enter** | — | terminal nueva **debajo** de la actual |
+| **Ctrl+win+D** | *drun* (*desktop run*) | buscador de programas (rofi); Escape lo cierra |
+| **Ctrl+win+B** | *browser* | Firefox |
+| **Ctrl+win+Shift+B** | *Burp* | Burp Suite |
+| **Ctrl+win+Q** | *quit* | cerrar la ventana |
+| **Ctrl+win+Shift+Q** | *quit* | forzar el cierre si no responde |
+
+### Moverte entre ventanas y escritorios
+
+| Atajo | Origen | Qué hace |
+|-------|--------|----------|
+| **Ctrl+win+flechas** | — | pasar a la ventana de ese lado |
+| **Ctrl+win+1…9, 0** | — | ir a ese escritorio (el 0 es el 10) |
 | **Ctrl+win+Tab** | — | volver al último escritorio |
-| **Ctrl+win+A** | — | captura de una zona de pantalla |
-| **Ctrl+win+W** | — | elegir tema (p. ej. Grafito); la opción «original» restaura el prompt de serie |
-| **Ctrl+win+P** | — | relanzar la barra si se queda colgada |
+| **Ctrl+win+Shift+1…9, 0** | — | llevar la ventana a ese escritorio |
 
-### Cambiar el tamaño de la ventana (bspwm)
+### Cómo se ve la ventana
 
-En bspwm las ventanas **siempre llenan la pantalla**: lo que una pierde, lo gana la de al lado. Con **Ctrl + win**:
+| Atajo | Origen | Qué hace |
+|-------|--------|----------|
+| **Ctrl+win+T** | *tiled* | en mosaico, repartiendo la pantalla (lo normal) |
+| **Ctrl+win+S** | — | flotante, suelta por encima (con lo mismo vuelve) |
+| **Ctrl+win+F** | *fullscreen* | pantalla completa, tapa la barra (con lo mismo vuelve) |
+| **Ctrl+win+M** | *monocle* | solo esa ventana, con la barra a la vista (con lo mismo vuelve) |
 
-| Tecla | Tu ventana queda… |
-|-------|-------------------|
-| **U** | más baja |
-| **I** | más alta |
-| **Y** | más estrecha |
-| **O** | más ancha |
-| **E** (*equal*) | igual que las demás |
+### Mover y cambiar el tamaño
+
+| Atajo | Origen | Qué hace |
+|-------|--------|----------|
+| **Ctrl+win+Shift+flechas** | — | en mosaico, cambia su sitio con la vecina; flotante, la desplaza |
+| **Ctrl+win+Y** / **O** | — | más estrecha / más ancha |
+| **Ctrl+win+U** / **I** | — | más baja / más alta |
+| **Ctrl+win+E** | *equal* | igualar todas las ventanas |
+
+Y, U, I y O están seguidas en el teclado: las de los extremos cambian el ancho y las del medio, el alto.
+
+En mosaico las ventanas **siempre llenan la pantalla**: lo que una pierde, lo gana la de al lado. Si una está sola no se puede encoger; ponla flotante con **Ctrl+win+S**.
 
 **Con el ratón:** mantén **win** y arrastra con el **botón derecho** para cambiar el tamaño, o con el **izquierdo** para mover la ventana.
 
 > Para estudiar: Firefox ancha y la terminal estrecha, ajustando con **Y / O**.
 
-### Redimensionar una división DENTRO de kitty
+### Elegir dónde se abre la próxima ventana (preselección)
 
-Distinto de lo anterior: esto ajusta las **divisiones** (*splits*) de una misma ventana de kitty, no las ventanas de bspwm.
+Son **dos pasos**: primero la N y, en menos de tres segundos, la flecha.
 
 | Atajo | Origen | Qué hace |
 |-------|--------|----------|
-| **Ctrl+Shift+R** → **W / N / T / S** | *resize · wider / narrower / taller / shorter* | entra en modo redimensionar y ajusta; **R** resetea, **Escape** termina |
-| **Ctrl+Shift+Z** | *zoom* | amplía esa división un momento (con lo mismo vuelve) |
+| **Ctrl+win+N** y luego **flecha** | *new* | marca ese lado; lo siguiente que abras irá ahí |
+| **Ctrl+win+N** y luego **Espacio** | *new* | quita la marca |
 
-> El resto de atajos del entorno están en mis notas de **AutoBSPWM** (en la misma carpeta `pwned-notes`), que es la configuración real.
-> Estos atajos son los de mi entorno; si alguno no responde, revisa la config de AutoBSPWM/kitty.
+Ejemplo: **Ctrl+win+N**, **→**, **Ctrl+win+B** abre Firefox a la derecha de la terminal.
+
+### Sistema
+
+| Atajo | Origen | Qué hace |
+|-------|--------|----------|
+| **Ctrl+win+H** | *help* | ver los atajos en pantalla |
+| **Ctrl+win+L** | *lock* | bloquear; se sale con tu contraseña y Enter |
+| **Ctrl+win+A** | — | captura de una zona de pantalla |
+| **Ctrl+win+ +** / **-** | — | subir / bajar el volumen |
+| **Ctrl+win+Shift+M** | *mute* | silenciar o devolver el sonido |
+| **Ctrl+win+W** | — | elegir tema; «original» vuelve al aspecto de siempre |
+| **Ctrl+win+P** | *polybar* | relanzar la barra de arriba |
+| **Ctrl+win+R** | *restart* | reiniciar bspwm sin cerrar las ventanas |
+| **Ctrl+win+Escape** | — | recargar los atajos y el teclado español |
+| **Ctrl+win+Supr** | — | menú para bloquear, cerrar sesión, reiniciar o apagar (en un teclado de Mac vale también la tecla de borrar) |
+
+### Divisiones dentro de kitty
+
+Una **división** (*split*) es un trozo de la misma ventana de terminal. No es una ventana de bspwm, por eso lleva **Ctrl + Shift**.
+
+| Atajo | Origen | Qué hace |
+|-------|--------|----------|
+| **Ctrl+Shift+Enter** | — | división nueva al lado |
+| **Ctrl+Shift+O** | — | división nueva debajo |
+| **Ctrl+Shift+flechas** | — | moverte entre divisiones |
+| **Ctrl+Shift+Z** | *zoom* | ampliar esa división (con lo mismo vuelve) |
+| **Ctrl+Shift+L** | *layout* | cambiar cómo se reparten las divisiones |
+| **Ctrl+Shift+W** | *window* | cerrar la división o la pestaña |
+| **Ctrl+Shift+R** | *resize* | entrar en el modo de cambiar tamaño |
+
+Dentro del modo **Ctrl+Shift+R**, suelta todo y pulsa una sola letra:
+
+| Tecla | Origen | La división queda… |
+|-------|--------|--------------------|
+| **W** | *wider* | más ancha |
+| **N** | *narrower* | más estrecha |
+| **T** | *taller* | más alta |
+| **S** | *shorter* | más baja |
+| **R** | *reset* | como al principio |
+| **Escape** | — | sale del modo |
+
+### Pestañas de kitty
+
+| Atajo | Origen | Qué hace |
+|-------|--------|----------|
+| **Ctrl+Shift+T** | *tab* | pestaña nueva en la misma carpeta |
+| **Ctrl+Tab** / **Ctrl+Shift+Tab** | *tab* | pestaña siguiente / anterior |
+| **Ctrl+Shift+win+T** | *title* | ponerle nombre a la pestaña |
+| **Ctrl+Shift+F** | *find* | ver y buscar en todo lo que ha salido (`/` busca, `q` sale) |
+
+### Práctica de cinco minutos
+
+1. **Ctrl+win+2** (escritorio vacío) → **Ctrl+win+Enter** (terminal).
+2. **Ctrl+win+N**, **→**, **Ctrl+win+B**: Firefox a la derecha.
+3. **Ctrl+win+←** (vuelves a la terminal) → **Ctrl+win+Shift+Enter** (otra debajo).
+4. **Ctrl+win+I** dos veces (más alta) → **Ctrl+win+E** (todas iguales).
+5. **Ctrl+win+M** (solo esa) → **Ctrl+win+M** (vuelven todas).
+6. **Ctrl+Shift+Enter** (división) → **Ctrl+Shift+←** (cambias) → **Ctrl+Shift+W** (la cierras).
+7. **Ctrl+Shift+T** (pestaña) → **Ctrl+Shift+win+T**, escribe `nmap` y Enter → **Ctrl+Tab** (cambias).
+8. **Ctrl+win+Shift+3** (mandas la ventana al 3) → **Ctrl+win+3** (vas con ella) → **Ctrl+win+Tab** (vuelves).
+
+> La configuración real está en `~/.config/sxhkd/sxhkdrc` (Ctrl+win) y `~/.config/kitty/kitty.conf` (Ctrl+Shift). Si un atajo no responde, compruébalo con **Ctrl+win+H**.
