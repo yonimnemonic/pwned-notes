@@ -14,7 +14,8 @@
 | `Informe/` | Plantilla de informe y lista de capturas obligatorias. El informe también cuenta para aprobar. |
 
 ### Comandos por tema
-- [`Comandos/01-Enumeracion-servicios.md`](Comandos/01-Enumeracion-servicios.md) — nmap y enumeración por puerto/servicio.
+- [`Comandos/01-Enumeracion-servicios.md`](Comandos/01-Enumeracion-servicios.md) — escaneo nmap + índice de servicios.
+- [`Comandos/Footprinting/`](Comandos/Footprinting/README.md) — **enumeración a fondo, una página por servicio** (FTP, SMB, NFS, DNS, SMTP, IMAP/POP3, SNMP, MySQL, MSSQL, Oracle TNS, IPMI, remoto Linux y Windows, OSINT).
 - [`Comandos/02-Web.md`](Comandos/02-Web.md) — fuzzing, LFI/RFI, upload, SQLi manual, CMS.
 - [`Comandos/03-Privesc-Linux.md`](Comandos/03-Privesc-Linux.md) — escalada de privilegios en Linux.
 - [`Comandos/04-Privesc-Windows.md`](Comandos/04-Privesc-Windows.md) — escalada de privilegios en Windows.
