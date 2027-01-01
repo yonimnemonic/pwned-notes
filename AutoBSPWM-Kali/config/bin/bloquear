@@ -1,0 +1,12 @@
+#!/bin/bash
+[ -f "$HOME/.config/oscp-tema/colores.sh" ] && . "$HOME/.config/oscp-tema/colores.sh"
+# Bloquea la pantalla con un aviso visible: i3lock solo deja un fondo liso que parece un cuelgue.
+pgrep -x i3lock >/dev/null && exit 0
+IMG="$HOME/.cache/bloqueo.png"; mkdir -p "$HOME/.cache"
+TAM=$(xrandr --current | awk '/\*/{print $1; exit}')
+IM=$(command -v magick || command -v convert)
+"$IM" -size "${TAM:-1920x1080}" xc:"${FONDO:-#0f0e17}" -gravity center \
+    -fill "${ACENTO:-#bd93f9}" -pointsize 54 -annotate +0-40 'Pantalla bloqueada' \
+    -fill "${TEXTO:-#f8f8f2}" -pointsize 28 -annotate +0+40 'Escribe tu contraseña y pulsa Enter' "PNG24:$IMG" \
+  && exec i3lock -c 0f0e17 -i "$IMG"
+exec i3lock -c 0f0e17

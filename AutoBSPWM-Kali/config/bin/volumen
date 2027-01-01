@@ -1,0 +1,22 @@
+#!/bin/bash
+# volumen {sube|baja|silencio}
+S=@DEFAULT_SINK@
+if command -v pactl >/dev/null; then
+    case "${1:-}" in
+        sube) pactl set-sink-mute $S 0; pactl set-sink-volume $S +5% ;;
+        baja) pactl set-sink-volume $S -5% ;;
+        silencio) pactl set-sink-mute $S toggle ;;
+    esac
+    n=$(LC_ALL=C pactl get-sink-volume $S | grep -oE '[0-9]+%' | head -1)
+    LC_ALL=C pactl get-sink-mute $S | grep -q yes && n="silenciado ($n)"
+elif command -v wpctl >/dev/null; then
+    case "${1:-}" in
+        sube) wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+        baja) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+        silencio) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+    esac
+    n=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | sed 's/Volume: //')
+else
+    n="falta pactl: sudo apt install pulseaudio-utils"
+fi
+notify-send -t 1200 -h string:x-dunst-stack-tag:volumen "Volumen" "${n:-sin sonido en la máquina}"

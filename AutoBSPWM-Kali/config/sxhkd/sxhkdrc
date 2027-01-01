@@ -1,0 +1,121 @@
+# Todo funciona con Ctrl + Alt (Control + Opción en el Mac).
+# Super es la tecla Cmd, pero VMware Fusion se queda con muchas combinaciones
+# (Cmd + Q cierra Fusion, Cmd + M minimiza, Cmd + S/F/A/W/C/V cambian de tecla),
+# así que aquí Super solo repite las que sí llegan a Kali.
+
+# Terminal
+{ctrl + alt,super} + Return
+    ~/.local/bin/terminal
+
+# Terminal nueva debajo de la ventana actual
+ctrl + alt + shift + Return
+    bspc node -p south; ~/.local/bin/terminal
+
+# Buscador de programas
+{ctrl + alt,super} + d
+    rofi -show drun
+
+# Ver los atajos (ayuda)
+ctrl + alt + h
+    kitty --class flotante -e ~/.local/bin/atajos
+
+# Cambiar el tema de todo el entorno
+ctrl + alt + w
+    ~/.local/bin/tema
+
+# Navegador
+ctrl + alt + b
+    firefox
+
+# Burp Suite
+ctrl + alt + shift + b
+    ~/.local/bin/abrir burpsuite
+
+# Captura de pantalla (zona)
+ctrl + alt + a
+    flameshot gui
+
+# Bloquear pantalla
+ctrl + alt + l
+    ~/.local/bin/bloquear
+
+# Cerrar ventana (con shift: forzar)
+ctrl + alt + {_,shift + }q
+    bspc node -{c,k}
+
+# Ventana: mosaico / flotante / pantalla completa
+ctrl + alt + {t,s,f}
+    bspc node -t {tiled,'~floating','~fullscreen'}
+
+# Una sola ventana a la vista / mosaico
+ctrl + alt + m
+    bspc desktop -l next
+
+# Moverse entre ventanas
+{ctrl + alt,super} + {Left,Down,Up,Right}
+    {_,_}bspc node -f {west,south,north,east}
+
+# Mover la ventana (en mosaico se cambia con la vecina; flotante se desplaza)
+{ctrl + alt,super} + shift + {Left,Down,Up,Right}
+    {_,_}~/.local/bin/mover {west,south,north,east}
+
+# Elegir dónde se abrirá la próxima ventana: N y luego una flecha
+ctrl + alt + n ; {Left,Down,Up,Right}
+    bspc node -p {west,south,north,east}
+
+ctrl + alt + n ; ctrl + alt + {Left,Down,Up,Right}
+    bspc node -p {west,south,north,east}
+
+# Quitar esa marca: N y luego espacio
+ctrl + alt + n ; space
+    bspc node -p cancel
+
+ctrl + alt + n ; ctrl + alt + space
+    bspc node -p cancel
+
+# Tamaño de la ventana: más estrecha, más baja, más alta, más ancha
+ctrl + alt + {y,u,i,o}
+    ~/.local/bin/redimensionar {estrecha,baja,alta,ancha}
+
+# Igualar el tamaño de todas las ventanas
+ctrl + alt + e
+    bspc node @/ -E
+
+# Ir al escritorio
+{ctrl + alt,super} + {1-9,0}
+    {_,_}bspc desktop -f '^{1-9,10}'
+
+# Llevar la ventana al escritorio
+{ctrl + alt,super} + shift + {1-9,0}
+    {_,_}bspc node -d '^{1-9,10}'
+
+# Último escritorio
+ctrl + alt + Tab
+    bspc desktop -f last
+
+# Volumen: subir / bajar
+ctrl + alt + {plus,minus}
+    ~/.local/bin/volumen {sube,baja}
+
+# Silenciar o devolver el sonido
+ctrl + alt + shift + m
+    ~/.local/bin/volumen silencio
+
+XF86Audio{RaiseVolume,LowerVolume,Mute}
+    ~/.local/bin/volumen {sube,baja,silencio}
+
+# Recargar atajos y teclado español
+{ctrl + alt,super} + Escape
+    setxkbmap es; pkill -USR1 -x sxhkd; notify-send "Atajos recargados"
+
+# Volver a poner la barra de arriba
+ctrl + alt + p
+    ~/.config/polybar/launch.sh
+
+# Reiniciar bspwm
+ctrl + alt + r
+    bspc wm -r
+
+# Cerrar sesión / apagar
+ctrl + alt + Delete
+    ~/.config/polybar/scripts/power.sh

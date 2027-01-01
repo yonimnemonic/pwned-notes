@@ -1,0 +1,8 @@
+#!/bin/bash
+# Abre kitty y, si no arranca (por ejemplo, por el vídeo de la VM), otra terminal instalada.
+inicio=$SECONDS
+command -v kitty >/dev/null && kitty "$@" && exit 0
+[ $((SECONDS - inicio)) -lt 5 ] || exit 0
+for t in xfce4-terminal qterminal x-terminal-emulator xterm; do
+    command -v "$t" >/dev/null && exec "$t"
+done

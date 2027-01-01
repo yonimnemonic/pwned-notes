@@ -1,0 +1,22 @@
+#!/bin/bash
+# Repasa lo que bspwm necesita para responder al teclado y al ratón.
+mal=0
+si() { printf '\e[32m[bien]\e[0m %s\n' "$1"; }
+no() { printf '\e[31m[MAL]\e[0m  %s\n' "$1"; mal=1; }
+for c in bspwm bspc sxhkd polybar rofi kitty feh picom dunst xclip setxkbmap xsetroot vmware-user-suid-wrapper; do
+    command -v "$c" >/dev/null && si "$c instalado" || no "falta $c"
+done
+C="$HOME/.config"
+for f in "$C/bspwm/bspwmrc" "$C/polybar/launch.sh" "$C"/polybar/scripts/*.sh "$HOME/.local/bin/terminal"; do
+    [ -x "$f" ] && bash -n "$f" && si "$f ejecutable" || no "$f falta, no es ejecutable o tiene errores"
+done
+[ -s "$C/sxhkd/sxhkdrc" ] && si "atajos en su sitio" || no "falta $C/sxhkd/sxhkdrc"
+[ -f /usr/share/xsessions/bspwm.desktop ] && si "sesión bspwm registrada" || no "falta la sesión bspwm"
+fc-list | grep -q 'JetBrainsMono Nerd Font' && si "fuente instalada" || no "falta la fuente"
+if [ -n "${DISPLAY:-}" ] && pgrep -x bspwm >/dev/null; then
+    pgrep -x sxhkd >/dev/null && si "sxhkd en marcha" || no "sxhkd parado: mira ~/.cache/sxhkd.log"
+    pgrep -f bin/ajustar-pantalla >/dev/null && si "ajuste de pantalla en marcha" || no "ajuste de pantalla parado"
+    pgrep -x polybar >/dev/null && si "polybar en marcha" || no "polybar parado: mira /tmp/polybar-$USER.log"
+    [ -s "$HOME/.cache/sxhkd.log" ] && { no "avisos de sxhkd:"; cat "$HOME/.cache/sxhkd.log"; }
+fi
+exit $mal

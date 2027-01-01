@@ -1,0 +1,23 @@
+configuration {
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  font: "JetBrainsMono Nerd Font 12";
+  drun { display-name: "Abrir"; }
+}
+/* Sin el tema de serie: sus filas claras se colaban por encima de este */
+@theme "/dev/null"
+
+* { background-color: transparent; text-color: #f8f8f2; font: "JetBrainsMono Nerd Font 12"; }
+window { background-color: #14131c; border: 2px; border-color: #bd93f9; border-radius: 12px; width: 620px; }
+mainbox { padding: 16px; spacing: 12px; children: [ inputbar, message, listview ]; }
+inputbar { background-color: #232230; border-radius: 8px; padding: 10px; spacing: 8px; children: [ prompt, entry ]; }
+prompt { text-color: #bd93f9; }
+entry { placeholder: "Escribe para buscar"; placeholder-color: #6272a4; cursor: text; }
+message { background-color: #232230; border-radius: 8px; padding: 10px; }
+error-message { padding: 16px; }
+listview { lines: 8; columns: 1; spacing: 4px; scrollbar: false; fixed-height: false; }
+element { orientation: horizontal; children: [ element-icon, element-text ]; padding: 8px; border-radius: 8px; spacing: 10px; cursor: pointer; }
+element normal.normal, element alternate.normal { background-color: transparent; text-color: #f8f8f2; }
+element selected.normal { background-color: #44475a; text-color: #ffffff; }
+element-icon { size: 24px; cursor: inherit; }
+element-text { vertical-align: 0.5; text-color: inherit; highlight: bold #bd93f9; cursor: inherit; }

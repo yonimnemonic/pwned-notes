@@ -1,0 +1,35 @@
+#!/bin/bash
+# VMware propone una resolución nueva al cambiar el tamaño de la ventana.
+# Xfce la aplica solo; en bspwm lo hace este script y recoloca la barra y el fondo.
+# Solo actúa cuando cambia la propuesta, así que respeta una resolución puesta a mano.
+# Al despertar el Mac, VMware propone un tamaño falso durante un segundo: se espera a que se repita.
+# También vigila la barra: la relanza si se cae o si la máquina ha estado parada.
+ultima=""; anterior=""; antes=$SECONDS; espera=0
+barra() { echo "$(date '+%F %T') barra: $1"; "$HOME/.config/polybar/launch.sh"; antes=$SECONDS; }
+sleep 3     # bspwmrc está arrancando la barra a la vez
+antes=$SECONDS
+while info=$(xrandr --current 2>/dev/null); do
+    read -r salida propuesta actual < <(awk '
+        / connected/ && !o {o=$1; next}
+        /^[^ ]/ {if (o) exit}
+        o && /\+/ && !p {p=$1}
+        o && /\*/ && !a {a=$1}
+        END {print o, (p ? p : "-"), (a ? a : "-")}' <<<"$info")
+    parada=$((SECONDS - antes)); antes=$SECONDS
+    if [ "$propuesta" != - ] && [ "$propuesta" != "$ultima" ] && [ "$propuesta" = "$anterior" ]; then
+        if [ "$propuesta" != "$actual" ]; then
+            echo "$(date '+%F %T') $salida: $actual -> $propuesta"
+            xrandr --output "$salida" --auto
+            sleep 0.3
+            "$HOME/.local/bin/fondo"
+            barra "cambio de pantalla"
+        fi
+        ultima="$propuesta"
+    elif [ "$parada" -gt 15 ]; then
+        sleep 3; barra "la máquina estuvo parada ${parada}s"
+    elif ! pgrep -u "$UID" -x polybar >/dev/null && [ "$SECONDS" -ge "$espera" ]; then
+        barra "no estaba en marcha"; espera=$((SECONDS + 20))
+    fi
+    anterior="$propuesta"
+    sleep 1
+done

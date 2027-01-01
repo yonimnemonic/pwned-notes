@@ -1,0 +1,9 @@
+NOMBRE="Matriz"
+DESC="Verde hacker: fósforo sobre negro, prompt estilo Kali"
+FONDO=#060b07 BARRA=#030603 TARJETA=#0d1a10 TEXTO=#bfe8c6 TENUE=#55855f RESALTE=#173a20 BORDE=#12301a
+ACENTO=#2ee66b ACENTO2=#b4ff5a VERDE=#2ee66b NARANJA=#e8d44d ROJO=#ff6b61 LOGO=#2ee66b
+COLORES="#0d1a10 #ff6b61 #2ee66b #e8d44d #4fb3a5 #c792b8 #7fe0c3 #bfe8c6 #55855f #ff8f87 #7dffa3 #f5e780 #7fd1c5 #dfb3d2 #a9f2dc #eafff0"
+HUECO=4 GROSOR=1 REDONDEO=0
+ANCHO=100% DX=0 DY=0 ALTO=30 RADIO=0 LINEA=0
+ACTIVO=[%name%] OCUPADO=%name% VACIO=·
+PROMPT=kali

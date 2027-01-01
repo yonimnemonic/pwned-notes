@@ -1,0 +1,5 @@
+#!/bin/bash
+WALL="$HOME/.config/oscp-tema/fondo.png"
+[ -f "$WALL" ] || WALL="$HOME/.config/bspwm/wallpaper.png"
+[ -f "$WALL" ] || WALL=/usr/share/backgrounds/kali-16x9/default
+exec feh --no-fehbg --bg-fill "$WALL"

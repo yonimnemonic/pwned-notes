@@ -1,0 +1,11 @@
+#!/bin/bash
+# mover {west|south|north|east}: una ventana flotante se desplaza; una en mosaico cambia su sitio con la vecina.
+P=40
+if [ -n "$(bspc query -N -n focused.floating)" ]; then
+    case "${1:-}" in
+        west) bspc node -v -$P 0 ;; east) bspc node -v $P 0 ;;
+        north) bspc node -v 0 -$P ;; south) bspc node -v 0 $P ;;
+    esac
+else
+    bspc node -s "$1"
+fi

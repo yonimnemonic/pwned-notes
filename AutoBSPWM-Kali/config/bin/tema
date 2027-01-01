@@ -1,0 +1,53 @@
+#!/bin/bash
+# tema            elegir en un menú        tema neon    ponerlo directamente
+# tema lista      ver los que hay          tema atras   volver al anterior
+# Cambia a la vez kitty, prompt, barra, buscador, bordes, avisos, tmux y fondo.
+set -euo pipefail
+D="$HOME/.local/share/oscp-temas"; E="$HOME/.local/state/oscp"; C="$HOME/.config"; mkdir -p "$E" "$C"/{kitty,polybar,rofi,dunst,bspwm,oscp-tema}
+actual=$(cat "$E/tema" 2>/dev/null || echo original)
+lista() { for f in "$D"/*.tema; do ( . "$f"; n=$(basename "$f" .tema); m=" "; [ "$n" = "$actual" ] && m="●"; printf '%s %-9s %s\n' "$m" "$n" "$DESC" ); done; }
+pedido="${1:-}"
+case "$pedido" in
+    lista) lista; exit 0 ;;
+    atras) pedido=$(cat "$E/tema-anterior" 2>/dev/null || echo original) ;;
+    "") pedido=$(lista | rofi -dmenu -i -p Tema -no-custom | sed 's/^● //' | awk '{print $1}') || exit 0; [ -n "$pedido" ] || exit 0 ;;
+esac
+[[ $pedido =~ ^[a-z0-9-]+$ ]] && [ -f "$D/$pedido.tema" ] || { echo "No existe el tema «$pedido». Hay estos:"; lista; exit 1; }
+. "$D/$pedido.tema"
+
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+vars=(FONDO BARRA TARJETA TEXTO TENUE RESALTE BORDE ACENTO ACENTO2 VERDE NARANJA ROJO LOGO HUECO GROSOR REDONDEO ANCHO DX DY ALTO RADIO LINEA ACTIVO OCUPADO VACIO)
+pinta() { local t v r; t=$(cat "$@"); for v in "${vars[@]}"; do r=${!v}; t=${t//@$v@/$r}; done; printf '%s\n' "$t"; }
+P="$D/plantillas"
+# Primero se genera todo y solo si sale bien se coloca
+pinta "$P/polybar.ini" >"$T/polybar"; pinta "$P/rofi.rasi" >"$T/rofi"; pinta "$P/dunstrc" >"$T/dunst"
+pinta "$P/tmux.conf" >"$T/tmux"; pinta "$P/colores.sh" >"$T/colores"
+pinta "$P/kitty.conf" >"$T/kitty"; i=0; for c in $COLORES; do echo "color$i $c"; i=$((i+1)); done >>"$T/kitty"
+# Con el original se respeta lo que hayas elegido a mano con «kitten themes» y «p10k configure»
+if [ "$PROMPT" = original ] && grep -q BEGIN_KITTY_THEME "$C/kitty/kitty.conf" 2>/dev/null; then : >"$T/kitty"; fi
+if [ "$PROMPT" = original ]; then : >"$T/prompt"; else pinta "$D/prompt-comun.zsh" "$D/prompt-$PROMPT.zsh" >"$T/prompt"; fi
+! grep -lE '@[A-Z0-9]+@' "$T"/* || { echo "Tema incompleto: no cambio nada"; exit 1; }
+cp "$T/polybar" "$C/polybar/config.ini"; cp "$T/rofi" "$C/rofi/config.rasi"; cp "$T/dunst" "$C/dunst/dunstrc"
+# Nuestros colores van siempre al final, por delante de lo que escriba «kitten themes»
+K="$C/kitty/kitty.conf"; { grep -vE '^include tema\.conf|^# Siempre al final: los colores' "$K" || true; echo '# Siempre al final: los colores del tema elegido con tema'; echo 'include tema.conf'; } >"$T/k"; cat "$T/k" >"$K"
+# ls y ll: un fichero de configuración propio de la persona no se toca
+mkdir -p "$C/lsd"; cp "$D/lsd-colores.yaml" "$C/lsd/colors.yaml"
+if [ ! -f "$C/lsd/config.yaml" ] || grep -q 'Lo genera «tema»' "$C/lsd/config.yaml"; then
+    printf '# Lo genera «tema»: no lo edites, se sobrescribe\ncolor:\n  when: auto\n  theme: custom\n' >"$C/lsd/config.yaml"
+fi
+cp "$T/kitty" "$C/kitty/tema.conf"; cp "$T/tmux" "$C/oscp-tema/tmux.conf"; cp "$T/colores" "$C/oscp-tema/colores.sh"; cp "$T/prompt" "$C/oscp-tema/prompt.zsh"
+if [ -f "$D/$pedido.png" ]; then ln -sfn "$D/$pedido.png" "$C/oscp-tema/fondo.png"; else rm -f "$C/oscp-tema/fondo.png"; fi
+[ "$pedido" = "$actual" ] || echo "$actual" >"$E/tema-anterior"
+echo "$pedido" >"$E/tema"
+
+# Aplicarlo en caliente
+if [ -n "${DISPLAY:-}" ]; then
+    bspc config border_width "$GROSOR"; bspc config window_gap "$HUECO"
+    bspc config normal_border_color "$BORDE"; bspc config active_border_color "$RESALTE"; bspc config focused_border_color "$ACENTO"
+    "$HOME/.local/bin/fondo" || true
+    "$C/polybar/launch.sh" || true
+    pkill -USR1 -x kitty || true
+    pkill -x dunst || true; (setsid dunst >/dev/null 2>&1 &)
+    tmux source-file "$C/oscp-tema/tmux.conf" 2>/dev/null || true
+fi
+echo "Tema «$NOMBRE» puesto. En las terminales abiertas, pulsa Enter para ver el prompt nuevo."

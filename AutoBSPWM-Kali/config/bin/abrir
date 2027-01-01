@@ -1,0 +1,4 @@
+#!/bin/bash
+# abrir programa: lo lanza o avisa de que no está instalado
+command -v "$1" >/dev/null && exec "$@"
+notify-send "No está instalado: $1" "Instálalo con: sudo apt install $1"

@@ -1,0 +1,70 @@
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+typeset -U path
+path=("$HOME/.local/bin" $path)
+
+# Historial grande, con fecha y compartido entre terminales: sirve para el informe
+HISTFILE=~/.zsh_history HISTSIZE=100000 SAVEHIST=100000
+setopt EXTENDED_HISTORY SHARE_HISTORY HIST_IGNORE_SPACE HIST_IGNORE_DUPS HIST_VERIFY
+setopt AUTO_CD INTERACTIVE_COMMENTS
+
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+bindkey -e
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
+
+# >>> teclas-desconocidas
+# Se traga las secuencias de teclas sin asignar en vez de escribir sus restos en la línea
+_tecla_desconocida() { local c; while read -t 0.05 -k 1 c; do [[ $c == [@-~] ]] && break; done; }
+zle -N _tecla_desconocida
+bindkey '^[[' _tecla_desconocida
+# <<< teclas-desconocidas
+
+# Esc Esc: poner sudo delante
+_sudo_line() { [[ -z $BUFFER ]] && zle up-history; [[ $BUFFER == sudo\ * ]] && BUFFER="${BUFFER#sudo }" || BUFFER="sudo $BUFFER"; zle end-of-line; }
+zle -N _sudo_line
+bindkey '\e\e' _sudo_line
+
+alias ls='lsd --group-dirs=first'
+alias ll='ls -lh'
+alias la='ls -lha'
+alias cat='batcat --paging=never --style=plain'
+alias bat='batcat'
+export BAT_THEME=Dracula
+
+# $T es siempre el objetivo fijado con settarget; $L, tu IP de la VPN
+_oscp_vars() {
+  T=; [[ -r ~/.local/state/oscp/target ]] && T="${$(<~/.local/state/oscp/target)%% *}"
+  L="$(ip -4 -o addr show 2>/dev/null | awk '$2 ~ /^tun/ {split($4,a,"/"); print a[1]; exit}')"
+  export T L
+}
+autoload -Uz add-zsh-hook && add-zsh-hook precmd _oscp_vars
+
+source /usr/share/doc/fzf/examples/key-bindings.zsh 2>/dev/null
+source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
+source ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme
+[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+
+# >>> tema-prompt
+# Aplica el prompt del tema y lo cambia en las terminales abiertas al elegir otro
+_tema_prompt() {
+  local f=~/.config/oscp-tema/prompt.zsh nuevo=
+  [[ -r $f ]] && nuevo="$(<$f)"
+  [[ $nuevo == "$_tema_puesto" ]] && return
+  [[ -n $_tema_puesto && -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+  typeset -g _tema_puesto=$nuevo
+  [[ -n $nuevo ]] && source $f
+  (( ! $+functions[p10k] )) || p10k reload
+}
+# Se aplica al salir el primer prompt, para mandar sobre lo que añada «p10k configure» al final de este fichero
+precmd_functions=(_tema_prompt ${precmd_functions:#_tema_prompt})
+# <<< tema-prompt
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null

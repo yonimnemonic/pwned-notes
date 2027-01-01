@@ -1,0 +1,25 @@
+# Colores de ls y ll. Van por nombre para que salgan de la paleta del tema que tenga kitty.
+user: grey
+group: grey
+permission:
+  read: dark_green
+  write: dark_yellow
+  exec: dark_red
+  exec-sticky: dark_magenta
+  no-access: dark_grey
+  octal: dark_cyan
+  acl: dark_cyan
+  context: dark_cyan
+date:
+  hour-old: dark_cyan
+  day-old: dark_blue
+  older: dark_blue
+size:
+  none: dark_grey
+  small: grey
+  medium: dark_yellow
+  large: dark_red
+links:
+  valid: dark_grey
+  invalid: dark_red
+tree-edge: dark_grey

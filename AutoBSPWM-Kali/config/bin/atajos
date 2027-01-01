@@ -1,0 +1,9 @@
+#!/bin/bash
+# Lee los atajos del propio sxhkdrc, así nunca se quedan viejos. «win» es la tecla Opción (Alt en Linux)
+awk '/^#/{c=substr($0,3);next} /^$/{c=""} /^[^ \t#]/&&c{k=$0; sub(/\{ctrl \+ alt,super\}/,"ctrl + alt",k); gsub(/alt/,"win",k); gsub(/Return/,"Enter",k); gsub(/Delete/,"Supr",k); printf "\033[35m%-50s\033[0m %s\n",k,c;c=""}' "$HOME/.config/sxhkd/sxhkdrc"
+printf '\nkitty:  Ctrl+Shift + Enter/O dividir · flechas moverse · Z ampliar · R tamaño · L reparto · W cerrar\n'
+printf '        Ctrl+Shift + T pestaña · Ctrl+Tab cambiar de pestaña · Ctrl+Shift+win+T ponerle nombre · F buscar\n'
+printf '        F1/F2 copiar y pegar en A · F3/F4 copiar y pegar en B\n'
+printf 'tmux:   Ctrl+b y luego | o - dividir · P guardar registro · win+flechas moverse\n'
+printf 'OSCP:   settarget IP nombre · cleartarget · mkbox nombre IP · $T objetivo · $L tu IP de la VPN\n'
+read -rsn1 -p $'\nPulsa una tecla para cerrar'

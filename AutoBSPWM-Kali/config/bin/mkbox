@@ -1,0 +1,8 @@
+#!/bin/bash
+# mkbox nombre [IP]: carpeta de trabajo para una máquina
+set -e
+[[ "${1:-}" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "Uso: mkbox nombre [IP]" >&2; exit 1; }
+d="$HOME/oscp/$1"; mkdir -p "$d"/{nmap,web,exploits,loot,capturas}
+[ -e "$d/notas.md" ] || printf '# %s\n\nIP: %s\n\n## Puertos\n\n## Acceso inicial\n\n## Escalada\n\n## Pruebas (local.txt / proof.txt)\n' "$1" "${2:-}" > "$d/notas.md"
+[ -z "${2:-}" ] || "$(dirname "$0")/settarget" "$2" "$1"
+echo "Carpeta: $d"

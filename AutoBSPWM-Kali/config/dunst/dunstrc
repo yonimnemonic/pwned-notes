@@ -1,0 +1,10 @@
+[global]
+    font = JetBrainsMono Nerd Font 11
+    origin = top-right
+    offset = (16, 56)
+    frame_width = 2
+    frame_color = "#bd93f9"
+    corner_radius = 8
+    background = "#14131c"
+    foreground = "#f8f8f2"
+    timeout = 4

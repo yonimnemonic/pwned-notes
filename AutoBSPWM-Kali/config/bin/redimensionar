@@ -1,0 +1,12 @@
+#!/bin/bash
+# redimensionar {estrecha|ancha|baja|alta}: cambia el tamaño de la ventana enfocada.
+# Mueve el borde que tenga una ventana al otro lado, esté donde esté la vecina.
+P=40
+z() { bspc node -z "$@" 2>/dev/null; }
+case "${1:-}" in
+    estrecha) z right -$P 0 || z left $P 0 ;;
+    ancha)    z right $P 0  || z left -$P 0 ;;
+    baja)     z bottom 0 -$P || z top 0 $P ;;
+    alta)     z bottom 0 $P  || z top 0 -$P ;;
+    *) echo "Uso: redimensionar estrecha|ancha|baja|alta"; exit 1 ;;
+esac || notify-send -t 1500 "No se puede" "No hay otra ventana en esa dirección. Ctrl + win + S la deja flotante."

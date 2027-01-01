@@ -1,0 +1,9 @@
+NOMBRE="Grafito"
+DESC="Oscuro minimalista: gris neutro y un toque ámbar"
+FONDO=#151618 BARRA=#151618 TARJETA=#151618 TEXTO=#cfd2d6 TENUE=#6b7078 RESALTE=#2a2c30 BORDE=#26282c
+ACENTO=#e6b673 ACENTO2=#8fb4c9 VERDE=#9dbb7d NARANJA=#e6b673 ROJO=#dc7f76 LOGO=#cfd2d6
+COLORES="#1e2023 #dc7f76 #9dbb7d #e6b673 #8fb4c9 #b9a0c4 #86b5b0 #cfd2d6 #6b7078 #ea968e #b2cf93 #f2c98c #a9cade #cdb6d7 #a0ccc7 #f2f3f4"
+HUECO=6 GROSOR=1 REDONDEO=0
+ANCHO=100% DX=0 DY=0 ALTO=30 RADIO=0 LINEA=0
+ACTIVO=%name% OCUPADO=%name% VACIO=·
+PROMPT=limpio

@@ -1,0 +1,9 @@
+NOMBRE="Neón"
+DESC="Cyberpunk: fucsia y cian sobre azul noche"
+FONDO=#0c0b20 BARRA=#0c0b20 TARJETA=#1d1645 TEXTO=#e9ecff TENUE=#7a73b3 RESALTE=#3a1f66 BORDE=#2a2158
+ACENTO=#ff2e97 ACENTO2=#00e5ff VERDE=#2bffb1 NARANJA=#ffd319 ROJO=#ff5470 LOGO=#00e5ff
+COLORES="#1d1645 #ff5470 #2bffb1 #ffd319 #6f8cff #ff2e97 #00e5ff #e9ecff #7a73b3 #ff7d92 #7dffd0 #ffe26b #9bb0ff #ff74bb #7df1ff #ffffff"
+HUECO=12 GROSOR=2 REDONDEO=0
+ANCHO=100% DX=0 DY=0 ALTO=36 RADIO=0 LINEA=2
+ACTIVO=󰮯 OCUPADO=󰊠 VACIO=·
+PROMPT=bloques
