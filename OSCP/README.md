@@ -23,6 +23,7 @@
 - [`Comandos/06-Pivoting-PortForwarding.md`](Comandos/06-Pivoting-PortForwarding.md) — pivoting, túneles, proxychains.
 - [`Comandos/07-Transferencia-archivos.md`](Comandos/07-Transferencia-archivos.md) — subir/bajar archivos y shells estables.
 - [`Comandos/08-Shells-y-TTY.md`](Comandos/08-Shells-y-TTY.md) — reverse/bind shells y upgrade a TTY.
+- [`Comandos/09-Terminal-y-atajos.md`](Comandos/09-Terminal-y-atajos.md) — atajos de terminal (zsh/kitty/bspwm) y la función `extractPorts`.
 
 ## ⚠️ Reglas del examen (léelas antes de practicar — quiero automatizar bien y no fallar)
 

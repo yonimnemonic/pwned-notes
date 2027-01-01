@@ -46,6 +46,16 @@ ssh2john id_rsa > hash && john --wordlist=/usr/share/wordlists/rockyou.txt hash
 ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no <user>@$IP
 ```
 
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `ssh -i` | *identity* | clave privada a usar |
+| `ssh -p` | *port* | puerto (si no es el 22) |
+| `-o PubkeyAuthentication=no` | *option* | fuerza autenticación por contraseña |
+| `rsync -av` | *archive, verbose* | copia preservando todo, con detalle |
+| `rsync --list-only` | — | solo lista, no descarga |
+
 ### Enumeración de usuarios / fuerza bruta
 ```bash
 hydra -l <user> -P /usr/share/wordlists/rockyou.txt ssh://$IP -t 4

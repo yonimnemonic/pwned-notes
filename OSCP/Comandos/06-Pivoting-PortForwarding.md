@@ -39,6 +39,15 @@ ssh -D 1080 user@$IP
 ssh -fN -L 8000:127.0.0.1:3306 user@$IP
 ```
 
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `ssh -L local:host:puerto` | *local* | abre un puerto en TU Kali que sale hacia el destino |
+| `ssh -R` | *remote* | abre un puerto en el pivot que vuelve a tu Kali |
+| `ssh -D` | *dynamic* | proxy SOCKS dinámico (toda una red) |
+| `ssh -f` / `-N` | — | segundo plano / sin abrir shell |
+
 ## 3. Chisel (sin SSH; túnel sobre HTTP)
 
 ```bash

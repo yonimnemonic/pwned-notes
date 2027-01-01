@@ -37,6 +37,14 @@ impacket-mssqlclient $DOMAIN/<user>@$IP -hashes :<nthash> -windows-auth
 nxc mssql $IP -u <user> -p <pass>
 nxc mssql $IP -u <user> -p <pass> --local-auth
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `-windows-auth` | — | autenticación de Windows/dominio (en vez de SQL) |
+| `-hashes :NT` | — | pass-the-hash con el hash NT |
+| `--local-auth` | — | cuenta local del equipo, no del dominio |
 Credenciales por defecto a probar: `sa` con contraseña vacía o débil.
 
 ## 3. Enumeración dentro de MSSQL

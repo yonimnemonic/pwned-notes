@@ -20,14 +20,31 @@ sudo nmap -sU --top-ports 100 $IP -oN scans/udp.txt
 nmap -p$ports --script vuln $IP -oN scans/vuln.txt
 ```
 
-| Flag | Qué hace | | Flag | Qué hace |
-|------|----------|---|------|----------|
-| `-sS` | SYN (stealth, requiere root) | | `-sC` | scripts default |
-| `-sT` | connect (sin root / vía proxychains) | | `-sV` | versión |
-| `-sU` | UDP | | `-O` | SO |
-| `-p-` | todos los puertos | | `-Pn` | sin ping |
-| `--min-rate` | paquetes/seg | | `-oA` | todos los formatos |
+### Opciones de nmap — qué significa cada flag (y de dónde viene)
 
+| Flag | Origen (inglés) | Qué hace |
+|------|-----------------|----------|
+| `-sS` | *scan SYN* | escaneo SYN "medio abierto": rápido y discreto (requiere root) |
+| `-sT` | *scan TCP connect* | conexión TCP completa; sin root, y es lo que usa proxychains |
+| `-sU` | *scan UDP* | escaneo de puertos UDP (lento, poco fiable) |
+| `-sV` | *service / version* | detecta el servicio y su **versión** exacta |
+| `-sC` | *scripts* (por defecto) | lanza los scripts NSE de serie (= `--script=default`) |
+| `-O` | *OS* | intenta adivinar el **sistema operativo** |
+| `-A` | *aggressive* | agresivo: junta `-sV`, `-O`, scripts y traceroute |
+| `-Pn` | *no ping* | no hace descubrimiento por ping; da la máquina por viva |
+| `-n` | *no DNS* | no resuelve nombres (más rápido) |
+| `-p-` | *ports* | **todos** los 65535 puertos (`-p80,443` = solo esos) |
+| `--min-rate` | — | mínimo de paquetes por segundo (sube la velocidad) |
+| `-T4` | *timing* | plantilla de velocidad, de `0` (lenta) a `5` (muy rápida) |
+| `-oN` | *output normal* | guarda la salida en texto legible |
+| `-oG` | *output grepable* | salida en una línea por host, filtrable con `grep`/`awk` |
+| `-oA` | *output all* | guarda en los **tres** formatos a la vez (normal, grepable, XML) |
+| `-iL` | *input list* | lee la lista de objetivos de un fichero |
+| `-v` | *verbose* | muestra más detalle mientras escanea |
+| `--open` | — | enseña solo los puertos **abiertos** |
+| `--script` | — | ejecuta scripts NSE concretos (`vuln`, `smb-enum-shares`…) |
+
+> Truco: `nmap --help` y `man nmap` explican cualquier opción — y en el examen también puedes usarlos.
 > Si un `-p-` con `--min-rate` se deja puertos, repite más lento: `nmap -p- -T3 $IP`. Para UDP, el escaneo es lento y poco fiable; confirma a mano los que importen.
 
 ## Índice de servicios → página detallada

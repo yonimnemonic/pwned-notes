@@ -38,6 +38,18 @@ nxc smb $IP -u 'guest' -p '' --shares
 rpcclient -U '' -N $IP
 enum4linux-ng -A $IP
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `smbclient -N` | *no pass* | sesión nula (sin contraseña) |
+| `smbclient -L` | *list* | lista los shares del servidor |
+| `-U 'user%pass'` | *user* | usuario (y contraseña tras el `%`) |
+| `smbmap -H` | *host* | objetivo; `-r`/`-R` recorren el share |
+| `nxc ... --shares/--users` | — | lista shares / usuarios del equipo |
+| `rpcclient -U '' -N` | — | conexión RPC con sesión nula |
+| `enum4linux-ng -A` | *all* | lanza toda la enumeración de golpe |
 Dentro de `rpcclient`:
 ```
 srvinfo                 # info del servidor

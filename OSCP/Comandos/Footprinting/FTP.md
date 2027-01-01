@@ -62,6 +62,15 @@ wget -r ftp://USER:PASS@$IP/
 lftp -u anonymous,anonymous $IP -e "find; bye"
 ```
 
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `wget -r` | *recursive* | descarga todo el árbol de carpetas |
+| `ftp` → `binary` | — | modo binario (obligatorio para binarios/zip) |
+| `ftp` → `get`/`put`/`mget` | — | descargar / subir / descargar varios |
+| `hydra -t 4` | *tasks* | nº de conexiones en paralelo (FTP suele limitar) |
+
 ## 4. Con credenciales encontradas
 
 ```bash

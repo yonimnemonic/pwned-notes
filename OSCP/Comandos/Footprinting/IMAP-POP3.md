@@ -57,6 +57,15 @@ hydra -L users.txt -P pass.txt -f $IP imap
 hydra -L users.txt -P pass.txt -f $IP pop3
 hydra -L users.txt -P pass.txt -f $IP pop3s
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `hydra -L` / `-P` | *List* / *Passwords* | fichero de usuarios / de contraseñas |
+| `hydra -l` / `-p` | minúsculas | un solo usuario / una sola contraseña |
+| `hydra -f` | *finish* | para al primer acierto |
+| `openssl s_client -crlf` | — | conecta por TLS enviando fin de línea CRLF |
 > Úsalo con credenciales/usuarios ya descubiertos (p. ej. por SMTP). Ojo a lockouts.
 
 ## 4. Revisar los buzones (cliente cómodo)

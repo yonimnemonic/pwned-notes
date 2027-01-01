@@ -22,6 +22,15 @@ nmap -p111,2049 --script "nfs-ls,nfs-showmount,nfs-statfs" $IP
 rpcinfo -p $IP                 # servicios RPC registrados
 ```
 
+**Opciones (propias de NFS/RPC):**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `rpcinfo -p` | *port* | lista los servicios RPC y en qué puerto están registrados |
+| `--script nfs-ls` | — | lista ficheros del export mediante scripts NSE |
+
+> Los flags de nmap (`-sV`, `-sC`, `-p…`) están explicados en [../01-Enumeracion-servicios.md](../01-Enumeracion-servicios.md).
+
 ## 2. Listar exports
 
 ```bash
@@ -30,6 +39,9 @@ showmount -e $IP
 #   /home/backup   *
 #   /srv/share     10.10.10.0/24
 ```
+
+**Opción:** `showmount -e` → *exports*, muestra la lista de directorios que el servidor comparte.
+
 `*` = cualquiera puede montar. Un rango/IP = restringido.
 
 ## 3. Montar y revisar
@@ -45,6 +57,15 @@ ls -laR /mnt/nfs
 sudo umount /mnt/nfs
 ```
 
+**Opciones de `mount`:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `-t nfs` | *type* | tipo de sistema de archivos a montar |
+| `-o nolock` | *option* | sin bloqueo de ficheros (evita que el montaje falle) |
+| `-o vers=3` | *version* | fuerza la versión 3 del protocolo NFS |
+| `umount` | *unmount* | desmontar |
+
 ## 4. Problema de UID/GID
 
 NFS confía en el **UID numérico** del cliente. Si un fichero pertenece al UID 1001 en el servidor, necesitas ser el UID 1001 en tu máquina para leerlo/escribirlo.
@@ -58,6 +79,15 @@ sudo -u victima cat /mnt/nfs/fichero_privado
 # o leer una clave SSH y usarla
 cp /mnt/nfs/.ssh/id_rsa .; chmod 600 id_rsa; ssh -i id_rsa user@$IP
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `ls -lan` | *long, all, numeric* | listado largo, con ocultos y con UID/GID **numéricos** |
+| `useradd -u` | *uid* | crea el usuario con ese ID numérico (NFS confía en el UID, no en el nombre) |
+| `chmod 600` | *change mode* | permisos solo para el dueño (las claves SSH lo exigen) |
+| `ssh -i` | *identity* | usa esa clave privada para conectar |
 
 ## 5. Escalada con `no_root_squash` (clave en OSCP)
 

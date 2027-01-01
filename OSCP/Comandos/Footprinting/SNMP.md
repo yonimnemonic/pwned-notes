@@ -42,6 +42,15 @@ snmpwalk -v1 -c public $IP
 snmpbulkwalk -v2c -c public $IP
 ```
 
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `-v2c` / `-v1` | *version* | versión del protocolo SNMP |
+| `-c` | *community* | la community string (p. ej. `public`) |
+| `onesixtyone -c` | — | fichero de communities a probar |
+| `snmpbulkwalk` | *bulk* | recorre por lotes (más rápido que `snmpwalk`) |
+
 ## 4. OIDs útiles (ramas concretas)
 
 ```bash

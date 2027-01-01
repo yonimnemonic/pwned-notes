@@ -69,6 +69,16 @@ impacket-GetNPUsers $DOMAIN/$USER:"$PASS" -request -dc-ip $DC
 hashcat -m 18200 asrep.hash /usr/share/wordlists/rockyou.txt
 ```
 
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `hashcat -m 13100` | *mode* | Kerberoasting (TGS-REP) |
+| `hashcat -m 18200` | *mode* | AS-REP roasting |
+| `GetUserSPNs -request` | — | pide los tickets de cuentas con SPN |
+| `GetNPUsers -no-pass` | — | usuarios sin preauth (AS-REP) |
+| `-dc-ip` | — | IP del controlador de dominio |
+
 ## 5. Password spraying (reutilización)
 
 ```bash

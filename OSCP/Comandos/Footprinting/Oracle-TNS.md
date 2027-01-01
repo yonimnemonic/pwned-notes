@@ -46,6 +46,15 @@ hydra -L /usr/share/seclists/Miscellaneous/oracle_sid.txt $IP oracle-sid
 sqlplus <user>/<pass>@$IP:1521/<SID>
 sqlplus <user>/<pass>@$IP:1521/<SID> as sysdba      # si es cuenta privilegiada
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `sqlplus user/pass@host:puerto/SID` | — | conecta a una instancia por su SID |
+| `as sysdba` | *SYS DBA* | inicia sesión como administrador de la BD |
+| `odat sidguesser` | *SID guesser* | adivina el nombre de instancia (SID) |
+| `odat passwordguesser` | — | fuerza bruta de credenciales |
 Credenciales por defecto habituales: `system/manager`, `sys/change_on_install`, `scott/tiger`, `dbsnmp/dbsnmp`.
 
 Dentro:

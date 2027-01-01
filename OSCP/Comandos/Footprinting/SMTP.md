@@ -48,6 +48,16 @@ smtp-user-enum -M RCPT -U users.txt -D $DOMAIN -t $IP
 smtp-user-enum -M EXPN -U users.txt -t $IP
 nmap -p25 --script smtp-enum-users,smtp-commands $IP
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `smtp-user-enum -M` | *mode* | método de enumeración: `VRFY`, `RCPT` o `EXPN` |
+| `-U` | *users* | fichero de usuarios a probar |
+| `-D` | *domain* | dominio (para el modo `RCPT`) |
+| `-t` | *target* | IP objetivo |
+| `openssl s_client -starttls smtp` | — | negocia TLS para hablar con el servicio |
 - Modos: `VRFY`, `EXPN`, `RCPT`. Si uno está bloqueado, prueba otro.
 - Usuarios válidos → `loot/users.txt` para fuerza bruta en SSH/IMAP/POP3/SMB.
 

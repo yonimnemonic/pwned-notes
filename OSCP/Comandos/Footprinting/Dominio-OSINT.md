@@ -44,6 +44,15 @@ assetfinder --subs-only $DOMAIN
 ffuf -u http://$DOMAIN -H "Host: FUZZ.$DOMAIN" -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -fs <tam_baseline>
 gobuster dns -d $DOMAIN -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `dig +short MX/NS/TXT` | — | registros de correo / nombres / texto |
+| `ffuf -H "Host: FUZZ…"` | *header* | fuzz de vhosts por la cabecera Host |
+| `ffuf -fs` | *filter size* | oculta respuestas de ese tamaño (ruido) |
+| `subfinder -d` | *domain* | subdominios de forma pasiva |
 > **vhost fuzzing** (cuando una IP sirve varios sitios por cabecera `Host`): fija `-fs` al tamaño de la respuesta por defecto para filtrar el ruido. Un vhost oculto (p. ej. `dev.$DOMAIN`, `intranet.$DOMAIN`) suele ser la vía de entrada. Recuerda añadir el nombre a `/etc/hosts`.
 
 ```bash

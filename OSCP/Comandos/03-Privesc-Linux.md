@@ -61,6 +61,15 @@ find / -perm -4000 -type f 2>/dev/null        # SUID
 find / -perm -2000 -type f 2>/dev/null        # SGID
 find / -perm -u=s -type f 2>/dev/null
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `find -perm -4000` | *permission* | busca el bit SUID (4000) |
+| `find -type f` | *file* | solo ficheros (no carpetas) |
+| `2>/dev/null` | — | descarta los errores de "permiso denegado" |
+| `getcap -r /` | *recursive* | busca capabilities en todo el árbol |
 - Binario SUID en GTFOBins → shell root (`./bash -p`, `find`, `nmap --interactive`, `cp`, `vim`, `less`, `base64`, `tar`, `python`, etc.).
 - SUID que invoca otro binario **sin ruta absoluta** → PATH hijacking:
 ```bash

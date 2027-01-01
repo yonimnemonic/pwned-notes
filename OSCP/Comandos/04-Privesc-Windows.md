@@ -65,6 +65,14 @@ sc config <servicio> binPath= "C:\temp\rev.exe"
 net stop <servicio> & net start <servicio>
 :: o si no puedo reiniciar el servicio pero arranca al boot: espera/fuerza reinicio
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `accesschk -uwcqv` | *user, write, check, quiet, verbose* | comprueba permisos de escritura sobre servicios |
+| `sc qc` | *query config* | muestra la configuración del servicio |
+| `sc config binPath=` | — | cambia el binario que ejecuta el servicio |
 - **Unquoted service path** (ruta con espacios, sin comillas):
 ```cmd
 wmic service get name,pathname,startmode | findstr /i /v "C:\Windows\\" | findstr /i /v """

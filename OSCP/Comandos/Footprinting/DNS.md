@@ -49,6 +49,17 @@ host -l $DOMAIN $IP
 dnsrecon -d $DOMAIN -n $IP -t axfr
 fierce --domain $DOMAIN --dns-servers $IP
 ```
+
+**Opciones:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `dig axfr` | *AXFR* | pide la transferencia de zona completa |
+| `dig @$IP` | — | usa ese servidor DNS concreto |
+| `dig -x` | — | resolución inversa (IP → nombre, PTR) |
+| `dig +short` | — | salida resumida, solo el dato |
+| `dnsrecon -t` | *type* | tipo de prueba (`axfr`, `brt`, `std`…) |
+| `host -l` | *list* | intenta transferencia de zona |
 Si funciona, obtendrás subdominios, hosts internos, servidores de correo, etc. → añade a `/etc/hosts` y enumera cada uno.
 
 ## 4. Brute de subdominios / hosts

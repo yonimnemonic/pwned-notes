@@ -46,6 +46,18 @@ ffuf -u "$URL/page.php?FUZZ=1" -w /usr/share/seclists/Discovery/Web-Content/burp
 # Backups y ficheros sueltos típicos
 #   index.php.bak  config.php~  .git/  .svn/  backup.zip  .DS_Store  web.config
 ```
+
+**Opciones de los fuzzers:**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `-w` | *wordlist* | diccionario a usar |
+| `-x` / `-e` | *extensions* | prueba extensiones (`php,txt,html`…) |
+| `-b` (gobuster) | *blacklist* | códigos de estado a ignorar (403,404) |
+| `-r` (gobuster) | *redirect* | sigue las redirecciones |
+| `-fc`/`-fs`/`-fw` (ffuf) | *filter code/size/words* | oculta respuestas por código/tamaño/palabras |
+| `-mc` (ffuf) | *match code* | muestra solo esos códigos |
+| `FUZZ` | — | marcador donde el fuzzer inyecta cada palabra |
 - Ajusta filtros: `-fc 404`, `-fs <tamaño>`, `-fw <palabras>` para quitar ruido.
 - vhosts por cabecera Host: ver [Footprinting/Dominio-OSINT.md](Footprinting/Dominio-OSINT.md).
 
@@ -71,6 +83,15 @@ hydra -l admin -P /usr/share/wordlists/rockyou.txt $IP http-post-form \
 hydra -L users.txt -P pass.txt $IP http-get /admin/       # Basic auth
 ffuf -u $URL/login -X POST -d "user=admin&pass=FUZZ" -w rockyou.txt -H "Content-Type: application/x-www-form-urlencoded" -fr "incorrect"
 ```
+
+**Opciones (fuerza bruta web):**
+
+| Opción | Origen | Qué hace |
+|--------|--------|----------|
+| `hydra -l` / `-L` | *login* / *List* | un usuario / fichero de usuarios |
+| `hydra -p` / `-P` | *pass* / *Passwords* | una contraseña / fichero |
+| `http-post-form "ruta:datos:F=texto"` | — | módulo para formularios POST; `F=` = texto de fallo, `S=` = texto de éxito |
+| `ffuf -fr` | *filter regex* | oculta respuestas que contienen ese texto |
 - Prueba credenciales por defecto (admin/admin, admin/password) y las ya encontradas.
 
 ## 5. LFI (Local File Inclusion)
