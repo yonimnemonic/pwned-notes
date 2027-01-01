@@ -114,10 +114,35 @@ En bspwm el modificador es **Ctrl + win** (la `win`/⌥ de tu teclado). Una vent
 | **Ctrl+win+F** | *fullscreen* | pantalla completa (con lo mismo vuelve) |
 | **Ctrl+win+M** | *monocle* | ver solo esa ventana, con la barra a la vista |
 | **Ctrl+win+Shift+flechas** | — | mover la ventana de sitio |
-| **Ctrl+win+Y / U / I / O** | — | cambiar el tamaño de la ventana |
 | **Ctrl+win+Tab** | — | volver al último escritorio |
 | **Ctrl+win+A** | — | captura de una zona de pantalla |
+| **Ctrl+win+W** | — | elegir tema (p. ej. Grafito); la opción «original» restaura el prompt de serie |
+| **Ctrl+win+P** | — | relanzar la barra si se queda colgada |
 
-> Para estudiar: Firefox en grande y la terminal estrecha, ajustando con **Y / U / I / O**.
-> El resto de atajos del entorno están en mis notas de **AutoBSPWM** (en la misma carpeta `pwned-notes`).
+### Cambiar el tamaño de la ventana (bspwm)
+
+En bspwm las ventanas **siempre llenan la pantalla**: lo que una pierde, lo gana la de al lado. Con **Ctrl + win**:
+
+| Tecla | Tu ventana queda… |
+|-------|-------------------|
+| **U** | más baja |
+| **I** | más alta |
+| **Y** | más estrecha |
+| **O** | más ancha |
+| **E** (*equal*) | igual que las demás |
+
+**Con el ratón:** mantén **win** y arrastra con el **botón derecho** para cambiar el tamaño, o con el **izquierdo** para mover la ventana.
+
+> Para estudiar: Firefox ancha y la terminal estrecha, ajustando con **Y / O**.
+
+### Redimensionar una división DENTRO de kitty
+
+Distinto de lo anterior: esto ajusta las **divisiones** (*splits*) de una misma ventana de kitty, no las ventanas de bspwm.
+
+| Atajo | Origen | Qué hace |
+|-------|--------|----------|
+| **Ctrl+Shift+R** → **W / N / T / S** | *resize · wider / narrower / taller / shorter* | entra en modo redimensionar y ajusta; **R** resetea, **Escape** termina |
+| **Ctrl+Shift+Z** | *zoom* | amplía esa división un momento (con lo mismo vuelve) |
+
+> El resto de atajos del entorno están en mis notas de **AutoBSPWM** (en la misma carpeta `pwned-notes`), que es la configuración real.
 > Estos atajos son los de mi entorno; si alguno no responde, revisa la config de AutoBSPWM/kitty.
